@@ -95,7 +95,7 @@ Godkänt krävde att alla fyra markörers mittpunkter låg högst 1 px från spa
 
 ### Manuell kontroll
 
-Alper Eken och Josef Zakaria kontrollerade samma sex kombinationer med webbläsarens riktiga zoom den 2026-11-18. Markörerna låg rätt i alla sex.
+Vi kontrollerade samma sex kombinationer med webbläsarens riktiga zoom den 2026-11-18. Markörerna låg rätt i alla sex.
 
 ### Begränsningar
 
@@ -152,7 +152,7 @@ Testat 2026-11-27 på main `28baa1a`.
 
 ### Metod
 
-Alper Eken och Josef Zakaria satt tillsammans i skolan och använde samma dator. Testet kördes i två omgångar, och personerna bytte roll mellan dem. Kunden markerade ändringar i Dotly. Utvecklaren läste kommentarerna och sa var på sidan ändringen gällde och vad som skulle ändras.
+Vi satt tillsammans i skolan och använde samma dator. Testet kördes i två omgångar, och personerna bytte roll mellan dem. Kunden markerade ändringar i Dotly. Utvecklaren läste kommentarerna och sa var på sidan ändringen gällde och vad som skulle ändras.
 
 | Omgång | Kund | Utvecklare | Sida |
 | --- | --- | --- | --- |
