@@ -20,9 +20,34 @@ a {
 }
 
 #project-form,
-.project-card form,
-#comment-form {
+.project-card form {
   margin-top: 20px;
+}
+
+#comment-form {
+  position: absolute;
+  z-index: 1;
+  width: 280px;
+  margin: 16px 0 0 -16px;
+  padding: 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+/* Punkten där kunden klickade; bubblans margin flyttar den 16px från klickpunkten. */
+#comment-form::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #175cd3;
 }
 
 #project-name,

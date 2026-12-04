@@ -13,22 +13,19 @@ export function renderReviewView(app: HTMLElement, reviewId: string): void {
       <div id="image-stage">
         <img id="screenshot" alt="Selected screenshot" hidden />
         <div id="markers"></div>
+        <form id="comment-form" hidden>
+          <label for="comment-problem">Vad gillar du inte?</label>
+          <textarea id="comment-problem" rows="2" required></textarea>
+          <label for="comment-wish">Vad vill du ha istället?</label>
+          <textarea id="comment-wish" rows="2"></textarea>
+          <p id="form-error" hidden></p>
+          <button id="save-comment" type="submit">Save comment</button>
+          <button id="cancel-comment" type="button">Cancel</button>
+        </form>
       </div>
     </div>
 
     <p id="comments-error" hidden></p>
-
-    <form id="comment-form" hidden>
-      <label for="comment-text">Comment</label>
-      <textarea
-        id="comment-text"
-        rows="3"
-        placeholder="Beskriv vad du vill ändra och hur du vill ha det."
-      ></textarea>
-      <p id="form-error" hidden></p>
-      <button id="save-comment" type="submit">Save comment</button>
-      <button id="cancel-comment" type="button">Cancel</button>
-    </form>
 
     <h2>Comments</h2>
     <ol id="comment-list"></ol>
@@ -39,7 +36,8 @@ export function renderReviewView(app: HTMLElement, reviewId: string): void {
   const markers = getElement<HTMLDivElement>("#markers");
   const commentsError = getElement<HTMLParagraphElement>("#comments-error");
   const form = getElement<HTMLFormElement>("#comment-form");
-  const commentText = getElement<HTMLTextAreaElement>("#comment-text");
+  const commentProblem = getElement<HTMLTextAreaElement>("#comment-problem");
+  const commentWish = getElement<HTMLTextAreaElement>("#comment-wish");
   const formError = getElement<HTMLParagraphElement>("#form-error");
   const saveButton = getElement<HTMLButtonElement>("#save-comment");
   const cancelButton = getElement<HTMLButtonElement>("#cancel-comment");
@@ -51,7 +49,8 @@ export function renderReviewView(app: HTMLElement, reviewId: string): void {
 
   function closeCommentForm(): void {
     pendingPosition = null;
-    commentText.value = "";
+    commentProblem.value = "";
+    commentWish.value = "";
     formError.hidden = true;
     formError.textContent = "";
     form.hidden = true;
@@ -98,10 +97,13 @@ export function renderReviewView(app: HTMLElement, reviewId: string): void {
       y: (event.clientY - bounds.top) / bounds.height,
     };
 
+    // Bubblan öppnas där kunden klickade.
+    form.style.left = `${pendingPosition.x * 100}%`;
+    form.style.top = `${pendingPosition.y * 100}%`;
     formError.hidden = true;
     formError.textContent = "";
     form.hidden = false;
-    commentText.focus();
+    commentProblem.focus();
   });
 
   form.addEventListener("submit", async (event: SubmitEvent) => {
@@ -111,7 +113,10 @@ export function renderReviewView(app: HTMLElement, reviewId: string): void {
       return;
     }
 
-    const text = commentText.value.trim();
+    // shortcut: båda fälten sparas i samma text-kolumn, dela upp i backend om de ska filtreras/visas separat.
+    const problem = commentProblem.value.trim();
+    const wish = commentWish.value.trim();
+    const text = wish ? `Problem: ${problem}\nIstället: ${wish}` : problem;
     const { x, y } = pendingPosition;
 
     saveButton.disabled = true;
